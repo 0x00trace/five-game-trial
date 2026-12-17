@@ -30,18 +30,20 @@ Every game in this collection is built in **its own dedicated one-shot session**
 
 ```text
 five-game-trial/
+├── README.md                             # Quickstart & Session 0–5 execution roadmap
 ├── DESIGN_BIBLE.md                       # Master vision, lineup & isolation contract
-├── package.json                          # Root Exhibition Launcher scripts (dev, build:all, serve)
-├── index.html                            # Unified 5-Game Exhibition Museum Launcher
-├── scripts/
-│   ├── build-library.mjs                 # Builds all completed games + copies bundles into dist/
-│   └── serve-library.mjs                 # Lightweight local museum server serving root + built games
 ├── prompts/
+│   ├── 00-exhibition-launcher.md         # Standalone One-Shot Meta-Prompt for Session 0 (Root Launcher)
 │   ├── 01-ironbark.md                    # Standalone One-Shot Meta-Prompt for Session 1
 │   ├── 02-three-breaths.md               # Standalone One-Shot Meta-Prompt for Session 2
 │   ├── 03-candlemakers-menagerie.md      # Standalone One-Shot Meta-Prompt for Session 3
 │   ├── 04-vespera-glasswing.md           # Standalone One-Shot Meta-Prompt for Session 4
 │   └── 05-hadal-reach.md                 # Standalone One-Shot Meta-Prompt for Session 5
+├── package.json                          # Built in Session 0 (Zero-dependency root launcher scripts)
+├── index.html                            # Built in Session 0 (Unified 5-Game Exhibition Museum Gallery)
+├── scripts/
+│   ├── build-library.mjs                 # Built in Session 0 (Builds & bundles games + specs into dist/)
+│   └── serve-library.mjs                 # Built in Session 0 (Live workspace & static museum server)
 └── games/
     ├── 01-ironbark/                      # Built in Session 1 (100% isolated Vite + TS + Three.js app)
     ├── 02-three-breaths/                 # Built in Session 2 (100% isolated Vite + TS + Three.js app)
@@ -49,6 +51,10 @@ five-game-trial/
     ├── 04-vespera-glasswing/             # Built in Session 4 (100% isolated Vite + TS + Three.js app)
     └── 05-hadal-reach/                   # Built in Session 5 (100% isolated Vite + TS + Three.js app)
 ```
+
+### Session 0 — The Exhibition Launcher Contract (`package.json`, `index.html`, `scripts/`)
+- **Zero-Dependency Root Architecture:** Built in its own dedicated one-shot session via [`prompts/00-exhibition-launcher.md`](./prompts/00-exhibition-launcher.md) using 100% built-in Node.js ESM modules and self-contained HTML/CSS/Canvas/SVG (featuring a live multi-chain 2D **FABRIK Inverse Kinematics** cursor-tracking backdrop and in-app Meta-Prompt Spec Modal).
+- **Dynamic Live & Static Discovery:** Automatically detects whichever `games/0X-<slug>/dist/index.html` bundles exist (`npm start` on port `4170`), mounts playable exhibits at `./play/<slug>/index.html?gallery=1` so relative `../../index.html` return links resolve cleanly, and packages completed exhibits into a single static `dist/` bundle via `npm run build`.
 
 ### Integration Rules for Every Game (`games/0X-<slug>/`)
 1. **Complete Runtime & Dependency Isolation:** Each game directory owns its own `package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, and `src/`. Games MUST NOT import code, shaders, rigs, audio utilities, or CSS from any sibling game or from the root directory.
@@ -59,14 +65,15 @@ five-game-trial/
 
 ---
 
-## How to Run Each Session (1 through 5)
+## How to Run Each Session (0 through 5)
 
-Start a fresh AI session at the repository root for one game at a time and pass the corresponding prompt:
+Start a fresh AI session at the repository root for one target at a time and pass the corresponding prompt:
 
+- **Session 0 (Exhibition Launcher):** *"Read and execute `prompts/00-exhibition-launcher.md` end-to-end."*
 - **Session 1:** *"Read and execute `prompts/01-ironbark.md` end-to-end."*
 - **Session 2:** *"Read and execute `prompts/02-three-breaths.md` end-to-end."*
 - **Session 3:** *"Read and execute `prompts/03-candlemakers-menagerie.md` end-to-end."*
 - **Session 4:** *"Read and execute `prompts/04-vespera-glasswing.md` end-to-end."*
 - **Session 5:** *"Read and execute `prompts/05-hadal-reach.md` end-to-end."*
 
-At any point (even after just 1 or 2 sessions are completed), run `npm start` from the repository root to open the **Exhibition Launcher** and play every completed prototype in the collection.
+Once **Session 0** is complete (even after just 0, 1, or 2 game sessions are built), run `npm start` from the repository root to open the **Exhibition Launcher** (`http://localhost:4170`), inspect specs, copy session commands, and play every completed prototype in the collection.

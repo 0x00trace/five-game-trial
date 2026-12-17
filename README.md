@@ -1,13 +1,16 @@
 # Five-Game Trial
 
-A curated collection of **5 strictly isolated, artistically distinct 3D Three.js prototypes**—each built in its own dedicated one-shot session with bespoke procedural sculpting, custom GLSL shaders, vertex-skinned skeletal rigs with mathematical Inverse Kinematics (IK), and synthesized WebAudio music/Foley.
+A prompt-driven trial producing a **unified museum Exhibition Launcher** plus **5 strictly isolated, artistically distinct 3D Three.js prototypes**—each built from scratch in its own dedicated one-shot session with bespoke procedural sculpting, custom GLSL shaders, vertex-skinned skeletal rigs with mathematical Inverse Kinematics (IK), and synthesized WebAudio music/Foley.
 
 See **[DESIGN_BIBLE.md](./DESIGN_BIBLE.md)** for the full creative & technical architecture.
 
 ## Session Execution Roadmap
 
-Run each game in its own dedicated session, one at a time:
+Run each component in its own dedicated session, one at a time (run **Session 0** first—or at any point—to build the museum launcher, and **Sessions 1–5** in any order to build the games):
 
+0. **Session 0 — `THE EXHIBITION LAUNCHER`** *(Curatorial Museum Gallery, 2D FABRIK Canvas, Live Discovery Server & Static Bundler)*
+   - Meta-Prompt: [`prompts/00-exhibition-launcher.md`](./prompts/00-exhibition-launcher.md)
+   - Prompt to run: `Read and execute prompts/00-exhibition-launcher.md end-to-end.`
 1. **Session 1 — `IRONBARK: STRIDER OF THE ASH`** *(Tactical Walker Traversal & Harpoon Action)*
    - Meta-Prompt: [`prompts/01-ironbark.md`](./prompts/01-ironbark.md)
    - Prompt to run: `Read and execute prompts/01-ironbark.md end-to-end.`
@@ -26,14 +29,14 @@ Run each game in its own dedicated session, one at a time:
 
 ## Running the Exhibition Launcher
 
-At any point (even after just 1 game is built), launch the unified museum gallery from the repo root:
+Once **Session 0** has been executed (even before all 5 games are built), launch the unified museum gallery from the repo root with zero npm install required:
 
 ```bash
 npm start
 # Opens http://localhost:4170 and automatically detects every built games/0X-*/dist/
 ```
 
-To package all completed games into a single deployable static `dist/` folder:
+To package all completed games (and prompt specs) into a single deployable static `dist/` folder:
 
 ```bash
 npm run build
